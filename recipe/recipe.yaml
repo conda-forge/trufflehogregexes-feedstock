@@ -20,18 +20,21 @@ build:
 
 requirements:
   host:
-    - python 3.10.*
+    - python ${{ python_min }}.*
     - pip
     - setuptools
   run:
-    - python 3.10.*
+    - python >=${{ python_min }}
 
 tests:
   - python:
       imports:
         - truffleHogRegexes
       pip_check: true
-      python_version: 3.10.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
 about:
   summary: These regexes power truffleHog.
   license: AGPL-3.0-or-later
